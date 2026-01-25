@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Diego Jaques",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -48, "left": -14.36, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": 144.3, "left": -178.2, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -160,
+      "left": -200.8,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led", "top": 120, "left": 150, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "res",
+      "top": 224.75,
+      "left": 172.8,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "dht:GND", "black", [ "v0" ] ],
+    [ "esp:3V3.1", "dht:VCC", "red", [ "v0" ] ],
+    [ "esp:15", "dht:SDA", "blue", [ "v0" ] ],
+    [ "esp:GND.2", "ldr:GND", "black", [ "v0" ] ],
+    [ "esp:3V3.2", "ldr:VCC", "red", [ "v0" ] ],
+    [ "esp:34", "ldr:AO", "green", [ "v0" ] ],
+    [ "esp:2", "res:1", "orange", [ "v0" ] ],
+    [ "res:2", "led:A", "orange", [ "v0" ] ],
+    [ "esp:GND.3", "led:C", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
